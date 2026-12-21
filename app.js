@@ -472,8 +472,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. COPY-TO-CLIPBOARD & WIRE DISPATCH FORM
+     6. COPY-TO-CLIPBOARD, EMAIL MODAL & WIRE DISPATCH FORM
      ------------------------------------------------------------------------ */
+  const EMAIL_ADDRESS = "samueljoshua53787@gmail.com";
+
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const value = btn.dataset.copy;
@@ -490,6 +492,46 @@
     });
   });
 
+  const emailModal = document.getElementById("email-modal");
+  const jumpWireBtn = document.getElementById("jump-wire-btn");
+
+  const openEmailModal = () => {
+    if (!emailModal) return;
+    emailModal.hidden = false;
+  };
+
+  const closeEmailModal = () => {
+    if (!emailModal) return;
+    emailModal.hidden = true;
+  };
+
+  document.querySelectorAll("[data-email-trigger]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openEmailModal();
+    });
+  });
+
+  document.querySelectorAll("[data-close-email-modal]").forEach((el) => {
+    el.addEventListener("click", closeEmailModal);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && emailModal && !emailModal.hidden) {
+      closeEmailModal();
+    }
+  });
+
+  if (jumpWireBtn) {
+    jumpWireBtn.addEventListener("click", () => {
+      closeEmailModal();
+      const dispatchSection = document.getElementById("dispatch");
+      const senderInput = document.getElementById("wire-sender");
+      if (dispatchSection) dispatchSection.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => senderInput?.focus(), 350);
+    });
+  }
+
   const wireForm = document.getElementById("wire-form");
   const wireFeedback = document.getElementById("wire-feedback");
   if (wireForm) {
@@ -498,11 +540,53 @@
       const sender = document.getElementById("wire-sender")?.value.trim() || "";
       const role = document.getElementById("wire-role")?.value.trim() || "";
       const msg = document.getElementById("wire-msg")?.value.trim() || "";
-      const subject = encodeURIComponent(`[Portfolio Dispatch] ${role} — ${sender}`);
-      const body = encodeURIComponent(`Hi Samuel,\n\n${msg}\n\nBest,\n${sender}`);
-      window.location.href = `mailto:samueljoshua53787@gmail.com?subject=${subject}&body=${body}`;
+      const rawSubject = `[Portfolio Dispatch] ${role} — ${sender}`;
+      const rawBody = `Hi Samuel,\n\n${msg}\n\nBest,\n${sender}`;
+      const subject = encodeURIComponent(rawSubject);
+      const body = encodeURIComponent(rawBody);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}&su=${subject}&body=${body}`;
+      const mailtoUrl = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+
       if (wireFeedback) {
-        wireFeedback.textContent = "Mail dispatch prepared for samueljoshua53787@gmail.com.";
+        wireFeedback.innerHTML = "";
+        const statusText = document.createElement("div");
+        statusText.textContent = `Draft ready for ${EMAIL_ADDRESS}:`;
+
+        const actions = document.createElement("div");
+        actions.className = "wire-fallback-actions";
+
+        const gmailLink = document.createElement("a");
+        gmailLink.className = "wire-fallback-link";
+        gmailLink.href = gmailUrl;
+        gmailLink.target = "_blank";
+        gmailLink.rel = "noopener noreferrer";
+        gmailLink.textContent = "OPEN IN GMAIL ↗";
+
+        const mailtoLink = document.createElement("a");
+        mailtoLink.className = "wire-fallback-link wire-fallback-link--alt";
+        mailtoLink.href = mailtoUrl;
+        mailtoLink.textContent = "USE MAIL APP";
+
+        const copyMsgBtn = document.createElement("button");
+        copyMsgBtn.type = "button";
+        copyMsgBtn.className = "wire-fallback-link wire-fallback-link--alt";
+        copyMsgBtn.textContent = "COPY DRAFT";
+        copyMsgBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(`To: ${EMAIL_ADDRESS}\nSubject: ${rawSubject}\n\n${rawBody}`);
+            copyMsgBtn.textContent = "COPIED!";
+            setTimeout(() => {
+              copyMsgBtn.textContent = "COPY DRAFT";
+            }, 1500);
+          } catch {
+            copyMsgBtn.textContent = "COPY FAILED";
+          }
+        });
+
+        actions.append(gmailLink, mailtoLink, copyMsgBtn);
+        wireFeedback.append(statusText, actions);
       }
     });
   }

@@ -176,7 +176,7 @@
           </dl>
 
           <div class="dossier-links">
-            <a href="mailto:samueljoshua53787@gmail.com" class="mini-pill">EMAIL ↗</a>
+            <a href="mailto:samueljoshua53787@gmail.com" class="mini-pill" data-email-trigger>EMAIL ↗</a>
             <a href="https://www.linkedin.com/in/samuel-joshua-9b596a390" target="_blank" rel="noopener noreferrer" class="mini-pill">LINKEDIN ↗</a>
             <a href="tel:+917022944967" class="mini-pill">CALL ↗</a>
           </div>
@@ -615,7 +615,7 @@
           <div class="contact-table">
             <div class="contact-row">
               <span class="contact-label">EMAIL</span>
-              <a href="mailto:samueljoshua53787@gmail.com" class="contact-val">samueljoshua53787@gmail.com</a>
+              <a href="mailto:samueljoshua53787@gmail.com" class="contact-val" data-email-trigger>samueljoshua53787@gmail.com</a>
               <button class="copy-btn" data-copy="samueljoshua53787@gmail.com" type="button">COPY</button>
             </div>
             <div class="contact-row">
@@ -663,9 +663,9 @@
                 COMPOSE EMAIL DISPATCH →
               </button>
             </form>
-            <p class="wire-note" id="wire-feedback">
-              Opens your mail client pre-addressed to Samuel Joshua.
-            </p>
+            <div class="wire-note" id="wire-feedback" aria-live="polite">
+              Opens Gmail compose in a new tab or lets you copy / use your mail app.
+            </div>
           </div>
         </div>
       </div>
@@ -677,6 +677,46 @@
     <div>PRINTED IN HTML, CSS &amp; VANILLA JS • NEO-BRUTALIST EDITORIAL SYSTEM</div>
     <div><a href="#top">BACK TO MASTHEAD ↑</a></div>
   </footer>
+
+  <!-- Email Dispatch Modal (works even when no OS mailto client is configured) -->
+  <div class="dispatch-modal" id="email-modal" role="dialog" aria-modal="true" aria-labelledby="email-modal-title" hidden>
+    <div class="dispatch-modal__backdrop" data-close-email-modal></div>
+    <div class="dispatch-modal__panel">
+      <div class="dispatch-modal__bar">
+        <span id="email-modal-title">DIRECT EMAIL DISPATCH // SAMUEL JOSHUA</span>
+        <button type="button" class="dispatch-modal__close" data-close-email-modal aria-label="Close email dispatch dialog">✕</button>
+      </div>
+      <div class="dispatch-modal__body">
+        <div class="dispatch-modal__address">
+          <span>TO:</span>
+          <strong>samueljoshua53787@gmail.com</strong>
+          <button type="button" class="copy-btn" data-copy="samueljoshua53787@gmail.com">COPY</button>
+        </div>
+        <p class="dispatch-modal__hint">
+          Choose how you want to send your message — Gmail web compose works in any browser even without a desktop mail app.
+        </p>
+        <div class="dispatch-modal__actions">
+          <a
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=samueljoshua53787@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brutal-btn brutal-btn--primary"
+          >
+            OPEN IN GMAIL (WEB) ↗
+          </a>
+          <a
+            href="mailto:samueljoshua53787@gmail.com"
+            class="brutal-btn brutal-btn--secondary"
+          >
+            OPEN DEFAULT MAIL APP
+          </a>
+          <button type="button" class="brutal-btn brutal-btn--ghost" id="jump-wire-btn">
+            WRITE ON WIRE FORM ↓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>

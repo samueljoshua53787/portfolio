@@ -1346,6 +1346,119 @@ a {
   color: var(--ink-muted);
 }
 
+.wire-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.wire-fallback-link {
+  display: inline-block;
+  padding: 0.28rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  background: var(--accent-yellow);
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wire-fallback-link--alt {
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   EMAIL DISPATCH MODAL
+   -------------------------------------------------------------------------- */
+.dispatch-modal[hidden] {
+  display: none;
+}
+
+.dispatch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.dispatch-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.72);
+}
+
+.dispatch-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.dispatch-modal__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.dispatch-modal__close {
+  appearance: none;
+  background: var(--accent-red);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dispatch-modal__body {
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.dispatch-modal__address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.dispatch-modal__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.dispatch-modal__actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
 /* --------------------------------------------------------------------------
    FOOTER COLOPHON
    -------------------------------------------------------------------------- */
